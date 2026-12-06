@@ -13,7 +13,7 @@ export const translations = {
       badge: 'Full Stack Software Engineer',
       pitch1: '3+ yrs experience',
       pitch2: 'Fortu Digital',
-      pitch3: 'FastAPI · Next.js · GCP',
+      pitch3: 'FastAPI · Next.js · Kotlin',
       desc: 'Building scalable backend systems and intuitive frontend experiences. Based in Depok, Indonesia — open to global remote opportunities.',
       status: 'Open to work',
       cta: {
@@ -193,7 +193,7 @@ export const translations = {
       badge: 'Full Stack Software Engineer',
       pitch1: 'Pengalaman 3+ Tahun',
       pitch2: 'Fortu Digital',
-      pitch3: 'FastAPI · Next.js · GCP',
+      pitch3: 'FastAPI · Next.js · Kotlin',
       desc: 'Berfokus pada pengembangan sistem backend berskala besar serta perancangan antarmuka frontend yang intuitif. Berdomisili di Depok, Indonesia — terbuka untuk peluang kerja jarak jauh (remote) secara global.',
       status: 'Siap bekerja',
       cta: {

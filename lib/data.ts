@@ -186,23 +186,25 @@ export const roles: Role[] = [
     company: 'Fortu Digital',
     period: 'Oct 2026 – Present',
     location: 'Jakarta, Indonesia',
-    tags: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Sanity CMS', 'MkDocs', 'CI/CD'],
+    tags: ['Next.js', 'PostgreSQL', 'FastAPI', 'Vue 3', 'Kotlin', 'Jetpack Compose', 'MQTT', 'Sanity CMS', 'Railway'],
     en: {
       role: 'Full Stack Engineer',
       bullets: [
-        'Build web products for Fortu Digital, including Marien, an enterprise digital signage (screen management) platform with a web CMS and Android player.',
-        'Develop and maintain CMS features: playlists, campaigns, and device pairing, turning client feedback into scoped, shippable tasks.',
-        'Build and maintain the company website using Vue 3, TypeScript, Tailwind CSS, and Sanity headless CMS, deployed on Vercel.',
-        'Own the platform documentation site (MkDocs, GitHub Actions auto-deploy) covering device setup, playlists, campaigns, and player releases.',
+        'Two-person engineering team reporting to the CTO.',
+        'Built Fortu CRM (Next.js, PostgreSQL): sales pipeline, leads from Meta Ads, WhatsApp and the website, stock from Accurate. Used daily by sales, management and finance. Business rules and permissions are enforced in the database and covered by 600+ automated tests.',
+        'Now adding operations to the CRM (v2.0): QC by serial number, delivery scheduling, offline phone screens for technicians, BAST handover PDFs, warranty cards.',
+        'Co-develop Marien, a cloud digital signage platform (Vue 3, FastAPI, Kotlin/Jetpack Compose): screen groups, sub-account approvals, support tickets, offline playlist prefetch.',
+        'Co-maintain fortu.co.id (Vue 3, Sanity): WhatsApp lead form that feeds the CRM with campaign attribution, case studies, SEO checks in CI.',
       ],
     },
     id: {
       role: 'Full Stack Engineer',
       bullets: [
-        'Membangun dan mengembangkan produk web Fortu Digital, termasuk Marien, platform digital signage (screen management) dengan web CMS dan Android player.',
-        'Mengembangkan dan memelihara fitur CMS: playlist, campaign, dan device pairing, serta menerjemahkan masukan klien menjadi tugas siap rilis.',
-        'Membangun dan mengelola situs web perusahaan menggunakan Vue 3, TypeScript, Tailwind CSS, dan Sanity headless CMS yang di-deploy di Vercel.',
-        'Mengelola situs dokumentasi platform (MkDocs, auto-deploy GitHub Actions) yang mencakup panduan setup perangkat, playlist, campaign, dan rilis player.',
+        'Tim engineering beranggotakan dua orang, melapor langsung ke CTO.',
+        'Membangun Fortu CRM (Next.js, PostgreSQL): pipeline penjualan, lead dari Meta Ads, WhatsApp, dan website, serta stok dari Accurate. Dipakai setiap hari oleh sales, manajemen, dan finance. Aturan bisnis dan hak akses dijaga di database dan diuji dengan 600+ tes otomatis.',
+        'Sedang menambahkan modul operasional ke CRM (v2.0): QC per nomor seri, penjadwalan pengiriman, layar HP offline untuk teknisi, PDF serah terima BAST, dan kartu garansi.',
+        'Ikut mengembangkan Marien, platform digital signage berbasis cloud (Vue 3, FastAPI, Kotlin/Jetpack Compose): grup layar, persetujuan sub-akun, tiket bantuan, dan prefetch playlist untuk pemutaran offline.',
+        'Ikut memelihara fortu.co.id (Vue 3, Sanity): form lead WhatsApp yang masuk ke CRM beserta atribusi kampanye, studi kasus, dan pengecekan SEO di CI.',
       ],
     },
   },
@@ -283,15 +285,15 @@ export interface TechStackGroup {
 export const techStack: TechStackGroup[] = [
   {
     category: 'Languages',
-    items: ['TypeScript', 'JavaScript', 'Python', 'PHP', 'SQL', 'HTML / CSS'],
+    items: ['TypeScript', 'Python', 'Kotlin', 'JavaScript', 'SQL', 'PHP', 'HTML / CSS'],
   },
   {
     category: 'Frameworks & Libraries',
-    items: ['React.js', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'Vue.js', 'Tailwind CSS'],
+    items: ['Next.js', 'Vue.js', 'FastAPI', 'React.js', 'Jetpack Compose', 'Node.js', 'Express', 'Tailwind CSS'],
   },
   {
     category: 'Infrastructure & Tools',
-    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'AWS', 'GCP', 'Docker', 'CI/CD'],
+    items: ['PostgreSQL', 'Docker', 'Railway', 'GitHub Actions', 'Cloudflare R2', 'MQTT', 'GCP', 'AWS', 'Redis', 'MySQL', 'MongoDB'],
   },
 ];
 
