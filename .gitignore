@@ -39,3 +39,6 @@ next-env.d.ts
 
 # analytics
 /analytics/
+
+# local Claude Code settings
+.claude/settings.local.json
