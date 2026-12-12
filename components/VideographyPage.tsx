@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Mail, ArrowRight, Youtube, ArrowUpRight } from 'lucide-react';
 import { FadeSection, FadeItem } from '@/components/FadeSection';
 import { ShimmerImage } from '@/components/ShimmerImage';
@@ -13,7 +13,7 @@ import { VideoLightbox } from '@/components/VideoLightbox';
 import { useSite } from '@/lib/site-context';
 import { translations } from '@/lib/translations';
 import { trackEvent } from '@/lib/analytics';
-import { pageAnim } from '@/lib/animations';
+import { ease, pageAnim } from '@/lib/animations';
 import { SITE_MAILTO } from '@/lib/data';
 import { getYouTubeThumbnail } from '@/lib/youtube';
 import { MenakoFilmsLogo } from '@/components/MenakoFilmsLogo';
@@ -91,6 +91,7 @@ export default function VideographyPage({
 
   const [selected, setSelected] = useState<VideographyProject | null>(null);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
+  const reduce = useReducedMotion();
 
   const filteredProjects =
     activeCategory === 'all'
@@ -261,14 +262,28 @@ export default function VideographyPage({
             </FadeItem>
           </FadeSection>
 
+          {/* FLIP: on filter change, kept cards glide to their new cells while
+              the rest fade out, instead of the grid snapping. */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredProjects.map((project, i) => (
-              <FadeSection key={project.id}>
-                <FadeItem delay={(i % 3) * 0.06} className="h-full">
-                  <VideographyCard project={project} onSelect={setSelected} />
-                </FadeItem>
-              </FadeSection>
-            ))}
+            <AnimatePresence initial={false} mode="popLayout">
+              {filteredProjects.map((project, i) => (
+                <motion.div
+                  key={project.id}
+                  layout={reduce ? false : 'position'}
+                  initial={{ opacity: 0, scale: reduce ? 1 : 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: reduce ? 1 : 0.96 }}
+                  transition={{ duration: reduce ? 0.15 : 0.5, ease }}
+                  className="h-full"
+                >
+                  <FadeSection className="h-full">
+                    <FadeItem delay={(i % 3) * 0.06} className="h-full">
+                      <VideographyCard project={project} onSelect={setSelected} />
+                    </FadeItem>
+                  </FadeSection>
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         </div>
       </motion.section>
